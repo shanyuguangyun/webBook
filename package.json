@@ -1,13 +1,14 @@
 {
   "scripts": {
-    "docs:dev": "vuepress dev docs --temp .temp",
-    "docs:build": "vuepress build docs"
+    "docs:dev": "cross-env NODE_OPTIONS=--openssl-legacy-provider vuepress dev docs --temp .temp",
+    "docs:build": "cross-env NODE_OPTIONS=--openssl-legacy-provider vuepress build docs"
   },
   "name": "feng-blog",
   "version": "1.0.0",
   "main": "index.js",
   "license": "MIT",
   "dependencies": {
-    "vuepress": "^1.9.9"
+    "vuepress": "^1.9.9",
+    "cross-env": "^7.0.3"
   }
 }

@@ -1,2 +1,7 @@
 /node_modules
 /.vscode
+
+# VuePress 构建产物
+.temp/
+docs/.vuepress/.temp/
+docs/.vuepress/dist/
