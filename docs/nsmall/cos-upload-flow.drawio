@@ -1,0 +1,114 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="前端直连COS对象存储调用流程" id="cos-direct-upload">
+    <mxGraphModel dx="1600" dy="920" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1600" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 参与者 -->
+        <mxCell id="2" value="前端（浏览器）&lt;br&gt;Vue + cos-js-sdk-v5" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=14;fontColor=#333333;fillColor=#FAE2D4;strokeColor=#B89E8A;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="100" y="70" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="后端服务&lt;br&gt;签发 STS 临时密钥" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=14;fontColor=#333333;fillColor=#FCF7FF;strokeColor=#666666;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="440" y="70" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="CAM / STS&lt;br&gt;临时密钥服务" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=14;fontColor=#333333;fillColor=#FFFBE6;strokeColor=#CFC286;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="780" y="70" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="COS 对象存储&lt;br&gt;存储桶 mall-1250000000" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;strokeWidth=2;fontSize=14;fontColor=#333333;fillColor=#B7E0FF;strokeColor=#6C8EBF;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="70" width="220" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- 生命线 -->
+        <mxCell id="6" value="" style="edgeStyle=none;html=1;dashed=1;dashPattern=5 5;strokeColor=#CCCCCC;strokeWidth=1;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="210" y="130" as="sourcePoint"/>
+            <mxPoint x="210" y="700" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7" value="" style="edgeStyle=none;html=1;dashed=1;dashPattern=5 5;strokeColor=#CCCCCC;strokeWidth=1;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="130" as="sourcePoint"/>
+            <mxPoint x="550" y="700" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8" value="" style="edgeStyle=none;html=1;dashed=1;dashPattern=5 5;strokeColor=#CCCCCC;strokeWidth=1;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="130" as="sourcePoint"/>
+            <mxPoint x="880" y="700" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9" value="" style="edgeStyle=none;html=1;dashed=1;dashPattern=5 5;strokeColor=#CCCCCC;strokeWidth=1;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1210" y="130" as="sourcePoint"/>
+            <mxPoint x="1210" y="700" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ① 申请临时密钥 -->
+        <mxCell id="10" value="① GET /api/admin/upload/sts —— 申请临时密钥" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#333333;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="210" y="210" as="sourcePoint"/>
+            <mxPoint x="550" y="210" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ② 后端换临时密钥 -->
+        <mxCell id="11" value="② 永久密钥换取临时密钥（AssumeRole）" style="edgeStyle=none;html=1;strokeColor=#000000;strokeWidth=2;endArrow=block;endFill=1;fontSize=13;fontColor=#333333;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="300" as="sourcePoint"/>
+            <mxPoint x="880" y="300" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ③ CAM 返回临时密钥 -->
+        <mxCell id="12" value="③ 返回 tmpSecretId / tmpSecretKey / sessionToken" style="edgeStyle=none;html=1;strokeColor=#666666;strokeWidth=1.5;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;fontSize=13;fontColor=#333333;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="390" as="sourcePoint"/>
+            <mxPoint x="550" y="390" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ④ 后端下发临时密钥 -->
+        <mxCell id="13" value="④ 返回临时密钥 + bucket / region / keyPrefix" style="edgeStyle=none;html=1;strokeColor=#666666;strokeWidth=1.5;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;fontSize=13;fontColor=#333333;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="480" as="sourcePoint"/>
+            <mxPoint x="210" y="480" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ⑤ 前端直传 COS -->
+        <mxCell id="14" value="⑤ cos-js-sdk-v5 putObject 直传文件（不经后端）" style="edgeStyle=none;html=1;strokeColor=#C00000;strokeWidth=3;endArrow=block;endFill=1;fontSize=13;fontColor=#C00000;fontStyle=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="210" y="580" as="sourcePoint"/>
+            <mxPoint x="1210" y="580" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ⑥ COS 返回结果 -->
+        <mxCell id="15" value="⑥ 返回上传结果 + objectKey" style="edgeStyle=none;html=1;strokeColor=#666666;strokeWidth=1.5;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;fontSize=13;fontColor=#333333;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1210" y="670" as="sourcePoint"/>
+            <mxPoint x="210" y="670" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 关键要点说明 -->
+        <mxCell id="16" value="&lt;b&gt;关键要点&lt;/b&gt;&lt;br&gt;· 永久密钥只存后端，绝不进前端；前端仅持临时密钥（默认 30 分钟内过期，仅授予 uploads/* 前缀上传权限）&lt;br&gt;· 浏览器跨域直传必须配置存储桶 CORS（PUT / POST / GET / HEAD），否则报 No 'Access-Control-Allow-Origin'&lt;br&gt;· 文件流不经应用服务器：上传/下载不占后端带宽，后端只签发密钥与保存 URL；大小/类型校验前置到前端 before-upload&lt;br&gt;· ⑦ 前端用返回的 objectKey 拼完整 URL，随商品字段存库" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;strokeWidth=1;fillColor=#FFFBE6;strokeColor=#CFC286;fontSize=13;fontColor=#333333;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="100" y="730" width="1200" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- 线型图例 -->
+        <mxCell id="17" value="&lt;b&gt;线型图例&lt;/b&gt;&lt;br&gt;── 调用 / 请求（实线箭头）&lt;br&gt;- - - 返回 / 响应（虚线）&lt;br&gt;══ 直连上传路径，不经后端（红色粗线）" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;strokeWidth=1;fillColor=#FCF7FF;strokeColor=#B7E0FF;fontSize=13;fontColor=#333333;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="730" width="240" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- 图题 -->
+        <mxCell id="18" value="图 1 前端直连 COS 对象存储调用流程" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontColor=#333333;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="870" width="600" height="30" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

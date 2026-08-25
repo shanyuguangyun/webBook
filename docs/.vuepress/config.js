@@ -95,9 +95,9 @@ module.exports = {
   themeConfig: {
     sidebarDepth: 3,
     nav: [
-      { text: "NS Mall", link: "/nsmall/" },
+      { text: "NS Mall", link: "http://mall.linyi.site", target: "_blank" },
+      { text: "NS Mall 文档", link: "/nsmall/" },
       { text: "基础知识", link: "https://shanyuguangyun.github.io/gitBook" },
-      { text: "问卷网页", link: "https://qms.shanyuguangyun.cn" },
       { text: "LeetCode", link: "https://github.com/shanyuguangyun/leetcode" },
       { text: "GitHub", link: "https://github.com/shanyuguangyun" },
     ],
