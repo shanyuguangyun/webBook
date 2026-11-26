@@ -92,6 +92,22 @@ module.exports = {
   title: "山雨光云小集",
   description: "山雨光云小集",
 
+  plugins: [
+    // 图片点击放大（全屏查看），支持滚轮缩放 / Esc 退出
+    [
+      "@vuepress/plugin-medium-zoom",
+      {
+        selector: ".theme-default-content img",
+        delay: 500,
+        options: {
+          margin: 24,
+          background: "rgba(0, 0, 0, 0.85)",
+          scrollOffset: 0,
+        },
+      },
+    ],
+  ],
+
   themeConfig: {
     sidebarDepth: 3,
     nav: [

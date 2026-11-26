@@ -1,0 +1,13 @@
+// ===== 正文图片 =====
+// 1. 默认撑满正文宽度
+// 2. 鼠标变为放大镜，提示可点击
+// 3. 点击后由 medium-zoom 全屏查看
+.theme-default-content img
+  max-width: 100%
+  cursor zoom-in
+
+// 缩放层里的图片不要再有放大镜手势
+.medium-zoom-overlay ~ img,
+.medium-zoom-image--opened
+  cursor zoom-out
+  z-index 1000
