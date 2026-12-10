@@ -26,7 +26,7 @@ jar 是文件挂载，换代码要重建容器；`dist`、`h5` 是目录挂载�
 
 ## 2. 从零部署
 
-开发机上的部署目录是 `D:\workbdy\deploy-build`，下文简称 `deploy/`。
+从一台空机器开始，按顺序做。
 
 ### 2.1 装 docker（服务器）
 
@@ -42,8 +42,19 @@ systemctl enable --now docker
 
 需要 Node 18+、Maven、JDK 17。
 
+部署目录要和四个代码仓库放在同一层，`build.sh` 靠相对路径找源码、放产物：
+
+```
+workspace/
+├── mall-backend-master/
+├── mall-front-master/
+├── mall-c-api/
+├── mall-uni-app/
+└── deploy/                部署目录，脚本都在这里
+```
+
 ```bash
-cd /d/workbdy/deploy-build
+cd deploy
 ./build.sh all
 ```
 
@@ -106,7 +117,7 @@ curl -o /dev/null -w '%{http_code}\n' http://119.91.239.150/h5/
 改完在开发机跑一条，构建、上传、按需重启一次做完：
 
 ```bash
-cd /d/workbdy/deploy-build
+cd deploy
 ./publish.sh h5        # C 端页面
 ./publish.sh capi      # C 端接口
 ./publish.sh bfront    # B 端前端
