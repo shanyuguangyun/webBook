@@ -86,6 +86,7 @@ const nsmallSidebar = [
     collapsable: false,
     sidebarDepth: 2,
     children: [
+      "/nsmall/deploy",
       "/nsmall/cos"
     ],
   },
