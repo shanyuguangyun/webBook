@@ -484,7 +484,11 @@ docker exec mall-prod-nginx-1 nginx -t   # 配置语法
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
-| 502 | 后端没起来 | 看 `logs backend`，多半是库连不上 |
+| 502，容器全是 healthy | nginx 缓存了旧容器 IP | `docker compose restart nginx` |
+| 502，backend 没起来 | 库连不上或迁移失败 | 看 `logs backend` |
 | 改了 Java 不生效 | 容器没重建 | `docker compose up -d --force-recreate backend` |
 | 页面是旧版 | 浏览器缓存 | Ctrl+F5 |
 | 登录报错、表不存在 | 迁移没跑 | 先起 backend，等 Flyway 跑完 |
+
+> * nginx 只在启动时解析一次 `backend` / `c-api` 这两个域名，之后一直用缓存的内网 IP。换 jar 会重建容器、换掉 IP，nginx 还拿着旧的，就是 502。所以**每次换 jar 之后都要重启一次 nginx**，`publish.sh` 里已经带上了。
+> * 改前端不用重启 —— `dist` 和 `h5` 是目录挂载，传上去就生效。
