@@ -56,6 +56,14 @@ const mainSidebar = [
       "/yunwei/wakuang",
     ],
   },
+  {
+    title: "AI学习",
+    collapsable: false, // 可选的, 默认值是 true,
+    sidebarDepth: 2, // 可选的, 默认值是 1
+    children: [
+      "/ai/langchain",
+    ],
+  },
 ];
 
 // NS Mall 门店系统文档：全新侧边栏，独立于原站点
