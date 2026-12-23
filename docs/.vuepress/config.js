@@ -132,8 +132,8 @@ module.exports = {
   themeConfig: {
     sidebarDepth: 3,
     nav: [
-      { text: "NS Mall", link: "http://119.91.239.150/", target: "_blank" },
-      { text: "NS Mall（C端H5）", link: "http://119.91.239.150/h5/", target: "_blank" },
+      { text: "NS Mall", link: "http://mall.linyi.site/", target: "_blank" },
+      { text: "NS Mall（C端H5）", link: "http://mall.linyi.site/h5/", target: "_blank" },
       { text: "NS Mall 文档", link: "/nsmall/" },
       { text: "基础知识", link: "https://shanyuguangyun.github.io/gitBook" },
       { text: "LeetCode", link: "https://github.com/shanyuguangyun/leetcode" },
